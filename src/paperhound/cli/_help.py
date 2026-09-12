@@ -33,6 +33,7 @@ ROOT_EPILOG = (
     "  paperhound cited-by 1706.03762 --limit 10\n"
     "  paperhound providers\n"
     "  paperhound providers --json\n"
+    "  paperhound mascot --animate\n"
     "\n"
     "\b\n"
     "Sources:     arxiv, openalex, dblp, crossref, huggingface (alias: hf),\n"

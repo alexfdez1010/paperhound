@@ -241,3 +241,18 @@ Always restrict user-controlled `--source` values to this set:
 
 Detect "no results" by inspecting stdout: `search` exits 0 with empty
 JSONL; `show` exits 1 with `error: …` on stderr if the id isn't resolvable.
+
+---
+
+## `mascot` — meet the hound
+
+```bash
+paperhound mascot
+paperhound mascot --animate
+```
+
+The default prints one ASCII portrait. `--animate` plays a two-second
+sniff-and-fetch animation, then prints the portrait. It never uses the network.
+Redirected output, CI, small/dumb terminals, `NO_COLOR`, and
+`PAPERHOUND_NO_ANIMATION=1` skip animation and print the same static output.
+There is no `--json` flag; this command is for people, outside research workflows.

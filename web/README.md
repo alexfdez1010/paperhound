@@ -1,7 +1,7 @@
 # paperhound — landing page
 
 Static, framework-free landing page for [paperhound](https://github.com/alexfdez1010/paperhound).
-Single `index.html` + embedded CSS/JS, served from this folder via GitHub Pages.
+HTML, CSS, and a small JavaScript file, served from this folder via GitHub Pages.
 
 ## Local preview
 
@@ -13,8 +13,8 @@ python -m http.server -d web 8000
 
 ## Deploy
 
-Auto-deployed by `.github/workflows/pages.yml` on every push to `main`
-that touches `web/**`. Enable Pages once in repo settings:
+Auto-deployed by `.github/workflows/pages.yml` on every push to `main`.
+Enable Pages once in repo settings:
 
 > **Settings → Pages → Build and deployment → Source: GitHub Actions**
 
@@ -23,6 +23,25 @@ it. `.nojekyll` disables Jekyll so files starting with `_` are served as-is.
 
 ## Stack
 
-- HTML + CSS + ~30 LOC of JS (clipboard + scroll reveal)
+- HTML + CSS + JavaScript (clipboard, motion control, and a command walkthrough)
 - Fonts: Fraunces (display) + JetBrains Mono (mono), via Google Fonts
 - No build step. No framework. No package manager.
+
+## Mascot and motion
+
+`assets/paperhound.png` is the shared transparent mascot used here and in the
+repository README. `assets/favicon.svg` is its small-size head mark. See
+[`assets/README.md`](assets/README.md) for the art direction and generation prompt.
+
+The hero has a subtle sniff animation and **Watch a fetch** walks through three
+example CLI commands. This is an offline illustration of the workflow, not a live
+search. The **Pause motion** button stops motion throughout the page. System
+`prefers-reduced-motion` takes precedence and is followed even if it changes
+while the page is open. Without JavaScript the mascot, commands, and navigation
+remain visible; interactive controls are hidden.
+
+Run `make check` from the repository root for offline asset/navigation checks and
+CLI tests. When Node.js is available, this also runs six dependency-free tests
+for the JavaScript controls (`node --test tests/unit/test_web_script.cjs`);
+otherwise that optional check is skipped. For visual checks, preview desktop and narrow mobile widths; check the
+fetch/replay and clipboard controls, keyboard focus, and reduced-motion mode.

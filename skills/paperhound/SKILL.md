@@ -57,6 +57,15 @@ parse and context-heavy. JSON output is stable, compact, and deterministic.
 | `show` | **single JSON object** (one `Paper`) |
 | `add`, `list`, `grep`, `rm`, `download`, `convert`, `get` | no `--json`; use `show --json` for metadata, or read the produced file |
 
+## Mascot and motion
+
+`paperhound mascot` prints the hound in ASCII; `paperhound mascot --animate`
+plays a two-second fetch in a capable interactive terminal. This is an
+optional, offline visual command with no `--json` mode. Use it when the user
+asks to meet the mascot; skip it during paper-retrieval workflows. Pipes,
+small/dumb terminals, CI, `NO_COLOR`, and `PAPERHOUND_NO_ANIMATION=1` use one
+static pose. Search and metadata JSON schemas are unchanged.
+
 ## Decision tree
 
 ```

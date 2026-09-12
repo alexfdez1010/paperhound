@@ -1,6 +1,14 @@
-# 🐾 paperhound
-
-> **Sniff out academic papers from the command line — and from your agents.**
+<p align="center">
+  <img src="https://raw.githubusercontent.com/alexfdez1010/paperhound/main/web/assets/paperhound.png" width="240" alt="Paperhound, a long-eared hound with a red neckerchief, fetching an academic paper." />
+</p>
+<h1 align="center">paperhound</h1>
+<p align="center"><strong>Sniff. Fetch. Read.</strong><br />A researcher's best friend, right in your terminal.</p>
+<p align="center">
+  <a href="https://alexfdez1010.github.io/paperhound/">Website</a> ·
+  <a href="#install-the-cli">Install</a> ·
+  <a href="#commands">Commands</a> ·
+  <a href="#meet-the-hound">Meet the hound</a>
+</p>
 
 [![PyPI](https://img.shields.io/pypi/v/paperhound.svg)](https://pypi.org/project/paperhound/)
 [![Python](https://img.shields.io/pypi/pyversions/paperhound.svg)](https://pypi.org/project/paperhound/)
@@ -14,7 +22,25 @@ and CORE. Conversion is powered by
 [docling](https://github.com/docling-project/docling), so the resulting
 Markdown is good enough to feed straight into an LLM context window.
 
-## ✨ Features
+## Meet the hound
+
+Long ears, a red neckerchief, and a nose for good research. Paperhound is our
+paper-fetching companion: it follows the literature and brings something
+worth reading back to your desk.
+
+```bash
+paperhound mascot             # a little ASCII company, entirely offline
+paperhound mascot --animate   # a two-second sniff-and-fetch animation
+```
+
+Animation is opt-in and plays only in a capable interactive terminal. Pipes,
+CI, small/dumb terminals, `NO_COLOR`, and `PAPERHOUND_NO_ANIMATION=1` use a
+single static portrait. Research commands and JSON output stay unchanged.
+The [website](https://alexfdez1010.github.io/paperhound/) also has a short fetch
+walkthrough, a pause control, and support for your system's reduced-motion
+preference. [Mascot artwork and design notes](web/assets/README.md).
+
+## Features
 
 - 🔎 **Unified search** — one query, many backends in parallel under a
   10-second budget. Results merged round-robin (no provider can
@@ -29,14 +55,14 @@ Markdown is good enough to feed straight into an LLM context window.
   and bodies.
 - 🧠 **Embedding rerank** — install `paperhound[rerank]` and the CLI
   reranks search results by query/abstract similarity automatically.
-- 🤖 **Agent-ready** — every command speaks JSON via `--json`, and a
+- 🤖 **Agent-ready** — search, metadata, and citations support `--json`, and a
   [skills.sh](https://skills.sh) skill ships in this repo for one-line
   install.
 - 🔗 **Citation graph** — `refs` and `cited-by` walk the OpenAlex /
   Semantic Scholar graph with depth control.
 - 📤 **Export** — BibTeX, RIS, CSL-JSON straight from `show`.
 
-## 🤖 Install the agent skill (recommended first step)
+## Install the agent skill (recommended first step)
 
 The fastest way to use paperhound is from an agent (Claude, OpenAI,
 opencode, …). Install the skill — it teaches the agent every command,
@@ -53,7 +79,7 @@ target a specific agent (e.g. `-a claude-code`, `-a opencode`).
 The skill auto-installs the `paperhound` CLI on first use, so you don't
 need to install anything else manually.
 
-## 📦 Install the CLI
+## Install the CLI
 
 ```bash
 # pip
@@ -77,7 +103,7 @@ pip install 'paperhound[rerank]'
 
 Python 3.10+ is required.
 
-## 🚀 CLI usage
+## CLI usage
 
 Once installed, `paperhound` is on your `$PATH`.
 
@@ -101,7 +127,7 @@ paperhound convert ./papers/1706.03762.pdf -o attention.md
 paperhound get 1706.03762 -o attention.md
 ```
 
-### 📋 Commands
+### Commands
 
 | Command | Description |
 |---|---|
@@ -117,11 +143,12 @@ paperhound get 1706.03762 -o attention.md
 | `paperhound grep <query>` | Full-text search the local library. |
 | `paperhound rm <id>` | Remove a paper from the local library. |
 | `paperhound providers` | List every search provider with its description, default-set membership, runtime availability, env-var status, and one-line setup hint. `--json` for machine-readable output. |
+| `paperhound mascot` | Meet the mascot offline. `--animate` plays a two-second ASCII fetch in an interactive terminal. |
 | `paperhound version` | Print the installed version. |
 
 Run `paperhound <command> --help` for full options.
 
-### 🤖 JSON output
+### JSON output
 
 `--json` is the pipe-friendly mode: no headers, no Rich formatting, no
 progress bars.
@@ -140,7 +167,7 @@ include `title`, `authors[]`, `abstract`, `year`, `venue`,
 `url`, `pdf_url`, `citation_count`, `identifiers.{arxiv_id,doi,…}`,
 `sources[]`.
 
-### 🎚️ Filters
+### Filters
 
 `paperhound search` supports the filters below, pushed down to
 providers that support them (OpenAlex, Crossref, Semantic Scholar) and
@@ -168,7 +195,7 @@ papers with unknown `citation_count` or unknown `publication_type` are
 excluded when the matching filter (`--min-citations`, `--type`,
 `--peer-reviewed`, or `--preprints-only`) is set.
 
-### 📑 Conversion options
+### Conversion options
 
 | Flag | Values | Default | Description |
 |---|---|---|---|
@@ -180,7 +207,7 @@ excluded when the matching filter (`--min-citations`, `--type`,
 paperhound convert paper.pdf -o paper.md --with-figures --equations latex --tables html
 ```
 
-### 📤 Export formats
+### Export formats
 
 ```bash
 paperhound show 1706.03762 --format bibtex
@@ -193,7 +220,7 @@ BibTeX cite keys are derived as
 stripped, lowercased). LaTeX special characters are escaped
 automatically.
 
-### 📚 Local library
+### Local library
 
 ```bash
 paperhound add 1706.03762
@@ -206,7 +233,7 @@ paperhound rm 1706.03762
 Default location: `~/.paperhound/library/` (override with
 `PAPERHOUND_LIBRARY_DIR`). Re-adds are idempotent.
 
-### 🔗 Citation graph
+### Citation graph
 
 ```bash
 paperhound refs 1706.03762
@@ -218,7 +245,7 @@ Default provider order: **OpenAlex first, Semantic Scholar fallback**.
 Results are deduplicated by arXiv id / DOI / title. At `--depth 2`,
 total fetched is capped at `limit * 2`.
 
-### 🧠 Rerank
+### Rerank
 
 With `paperhound[rerank]` installed, every CLI `search` reranks results
 by embedding similarity between the query and each candidate's
@@ -233,7 +260,7 @@ paperhound search "agents" --rerank-model sentence-transformers/all-mpnet-base-v
 Without the extra installed, the CLI silently falls back to merge-order
 ranking — no error, no hang.
 
-## 🆔 Identifier formats
+## Identifier formats
 
 paperhound accepts whatever you have on hand:
 
@@ -243,10 +270,11 @@ paperhound accepts whatever you have on hand:
 - **URLs**: `arxiv.org/abs/...`, `arxiv.org/pdf/...`, `doi.org/...`,
   `semanticscholar.org/paper/...`
 
-## ⚙️ Configuration
+## Configuration
 
 | Env var | Purpose |
 |---|---|
+| `PAPERHOUND_NO_ANIMATION` | Set to `1` for a static mascot even with `mascot --animate`. |
 | `OPENALEX_MAILTO` | Optional. Adds your email to OpenAlex requests for the polite pool (better rate limits). |
 | `CROSSREF_MAILTO` | Optional. Same idea for Crossref's polite pool. |
 | `CORE_API_KEY` | Required to enable the CORE provider. Get a free key at <https://core.ac.uk/services/api>. |
@@ -257,7 +285,7 @@ Run `paperhound providers` (or `paperhound providers --json`) to see, at a
 glance, which providers are configured on the current machine and what
 to export to enable or upgrade each one.
 
-## 📚 More
+## More
 
 - 🐍 **[Using paperhound from Python](docs/PYTHON.md)** — library API,
   building a corpus, citation graph, adding a new provider.
@@ -266,6 +294,6 @@ to export to enable or upgrade each one.
 - 🧪 **[Testing procedure](docs/TESTING.md)** — standardized
   post-publish smoke pass.
 
-## 📄 License
+## License
 
 MIT — see [LICENSE](LICENSE).

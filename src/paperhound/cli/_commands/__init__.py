@@ -19,6 +19,7 @@ def register_all() -> None:
         download,
         get,
         library,
+        mascot,
         providers,
         search,
         show,
