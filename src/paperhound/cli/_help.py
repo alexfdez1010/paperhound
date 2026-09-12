@@ -61,6 +61,7 @@ ROOT_EPILOG = (
     "Convert:     --with-figures saves images to <stem>_assets/ (requires -o).\n"
     "             --equations latex  preserves math as $...$ / $$...$$.\n"
     "             --tables html      embeds <table> blocks instead of GFM tables.\n"
+    "Website:     https://alexfdez1010.github.io/paperhound/\n"
     "Docs:        https://github.com/alexfdez1010/paperhound"
 )
 

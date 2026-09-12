@@ -104,7 +104,10 @@ paperhound grep "multi-head attention"
 ## Reference files (read on demand)
 
 The full surface lives in `reference/*.md`. Load only the file you need
-for the task at hand:
+for the task at hand.
+
+The [website](https://alexfdez1010.github.io/paperhound/) provides a concise
+installation and command overview; use the references below for full flag details.
 
 - **`reference/commands.md`** — every command, every flag, every option.
   Read this when you need a flag you don't remember (filters, formats,

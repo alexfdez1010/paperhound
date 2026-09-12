@@ -103,3 +103,45 @@ def test_web_controls_offline():
         timeout=15,
     )
     assert result.returncode == 0, result.stdout + result.stderr
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "uv tool install paperhound",
+        "pip install paperhound",
+        "npx skills add alexfdez1010/paperhound",
+    ],
+)
+def test_installation_has_one_copy_target_per_command(page, command):
+    """Keep each installation path available without duplicating its controls."""
+    targets = [
+        attrs
+        for tag, attrs in page.elements
+        if tag == "button" and attrs.get("data-copy") == command
+    ]
+    assert len(targets) == 1
+    assert targets[0].get("aria-label")
+
+
+def test_full_command_reference_remains_available(page):
+    """The concise landing page must still lead to the complete flag reference."""
+    assert any(
+        tag == "a"
+        and attrs.get("href")
+        == "https://github.com/alexfdez1010/paperhound/blob/main/skills/paperhound/reference/commands.md"
+        for tag, attrs in page.elements
+    )
+
+
+def test_bibtex_is_available_on_demand_without_javascript(page):
+    citation = [
+        attrs for tag, attrs in page.elements if tag == "details" and attrs.get("id") == "cite"
+    ]
+    assert len(citation) == 1
+    assert "open" not in citation[0]
+    assert any(tag == "summary" for tag, _ in page.elements)
+    assert any(
+        tag == "button" and attrs.get("data-copy", "").startswith("@software{paperhound,")
+        for tag, attrs in page.elements
+    )

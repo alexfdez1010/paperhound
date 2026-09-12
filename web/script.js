@@ -6,9 +6,9 @@ const demoStatus = document.getElementById('demo-status');
 const demoCommand = document.getElementById('demo-command');
 const stage = document.querySelector('.mascot-stage');
 const steps = [
-  ['01 / Sniff out a paper', 'paperhound search "attention" -n 5'],
-  ['02 / Follow the trail', 'paperhound show 1706.03762'],
-  ['03 / Bring back Markdown', 'paperhound get 1706.03762 -o attention.md'],
+  ['1 / Search', 'paperhound search "attention" -n 5'],
+  ['2 / Read metadata', 'paperhound show 1706.03762'],
+  ['3 / Convert to Markdown', 'paperhound get 1706.03762 -o attention.md'],
 ];
 let paused = false;
 let demoRunning = false;
@@ -24,7 +24,7 @@ function finishDemo() {
   demoTimers = [];
   stage.classList.remove('is-fetching');
   fetchButton.disabled = false;
-  fetchButton.textContent = 'Watch again ↗';
+  fetchButton.textContent = 'Replay workflow ↗';
   demoRunning = false;
 }
 
@@ -59,7 +59,7 @@ fetchButton.addEventListener('click', () => {
   }
   demoRunning = true;
   fetchButton.disabled = true;
-  fetchButton.textContent = 'On the trail…';
+  fetchButton.textContent = 'Playing…';
   stage.classList.add('is-fetching');
   showStep(0);
   demoTimers = [

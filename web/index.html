@@ -16,470 +16,148 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&family=JetBrains+Mono:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=mascot" />
+<link rel="stylesheet" href="styles.css?v=concise" />
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-
 <header class="mast">
-  <div class="wrap">
-    <div class="mast-row">
-      <a class="brand" href="#main" aria-label="Paperhound home">
-        <img src="assets/favicon.svg" width="40" height="40" alt="" aria-hidden="true" />
-        <span>paperhound</span>
-      </a>
-      <div class="center">A researcher's best friend.</div>
-      <nav class="right" aria-label="Main navigation">
-        <a href="#install">Install</a>
-        <a href="#skill">Skill</a>
-        <a href="#commands">Commands</a>
-        <a href="#cite">Cite</a>
-        <a href="https://github.com/alexfdez1010/paperhound" target="_blank" rel="noopener">GitHub ↗</a>
-      </nav>
-    </div>
+  <div class="wrap mast-row">
+    <a class="brand" href="#main" aria-label="Paperhound home">
+      <img src="assets/favicon.svg" width="40" height="40" alt="" aria-hidden="true" />
+      <span>paperhound</span>
+    </a>
+    <nav class="right" aria-label="Main navigation">
+      <a href="#install">Install</a>
+      <a href="#commands">Commands</a>
+      <a href="https://github.com/alexfdez1010/paperhound">GitHub ↗</a>
+    </nav>
   </div>
 </header>
 
 <main id="main">
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap">
-    <div class="hero-grid">
-      <div class="eyebrow rise d1">
-        <span class="dot"></span>
-        <span>For curious minds &amp; their agents</span>
-        <span aria-hidden="true">·</span>
-        <span>Open source · MIT</span>
-      </div>
-      <div class="title-block rise d2">
-        <h1 class="title" id="hero-title">paperhound</h1>
-        <svg class="title-rule" viewBox="0 0 600 18" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M3 10 C 60 4, 130 14, 210 8 S 360 16, 450 6 S 560 13, 597 9"/>
-        </svg>
-      </div>
-      <div class="hero-story">
-        <div class="hero-copy rise d3">
-          <h2>A nose for your<br /><em>next great paper.</em></h2>
-          <p class="lede">Send the hound after the literature. Search seven academic
-            sources, fetch the PDF, and bring back Markdown you and your agents can read.</p>
-          <div class="cta-row">
-            <a class="btn" href="#install">Get paperhound <span class="arrow">→</span></a>
-            <a class="text-link" href="#skill">Or teach it to your agent ↗</a>
-          </div>
-          <div class="quick-install">
-            <code>uv tool install paperhound</code>
-            <button class="copy-btn" type="button" data-copy="uv tool install paperhound" aria-label="Copy uv install command">Copy</button>
-          </div>
-          <p class="hero-footnote">Your terminal. Your library. One loyal hound.</p>
+    <div class="hero-story">
+      <div class="hero-copy">
+        <h1 id="hero-title">Research papers,<br /><em>from your terminal.</em></h1>
+        <p class="lede">Search seven academic sources, download PDFs, and convert
+          them to Markdown.</p>
+        <div class="cta-row">
+          <a class="btn" href="#install">Install paperhound <span aria-hidden="true">→</span></a>
+          <a class="text-link" href="#skill">Add the agent skill</a>
         </div>
-        <figure class="mascot-scene rise d4">
-          <span class="field-note">Good nose. Great company.</span>
-          <div class="mascot-stage">
-            <img class="mascot-portrait" src="assets/paperhound.png" width="960" height="877"
-              fetchpriority="high" alt="Paperhound, a cheerful long-eared hound in a red neckerchief, proudly fetching an academic paper." />
-          </div>
-          <figcaption><span class="caption-line"></span> Meet your research companion.</figcaption>
-          <button id="motion-toggle" class="motion-toggle" type="button" aria-pressed="false" hidden>Pause motion</button>
-        </figure>
       </div>
-      <div class="fetch-strip" aria-label="Paperhound command walkthrough">
-        <div class="fetch-intro"><span class="mini-label">A very good workflow</span><strong>Sniff. Fetch. Read.</strong></div>
-        <div class="fetch-example">
-          <span id="demo-status" role="status" aria-live="polite">01 / Sniff out a paper</span>
-          <code id="demo-command">paperhound search "attention" -n 5</code>
+      <div class="mascot-scene">
+        <div class="mascot-stage">
+          <img class="mascot-portrait" src="assets/paperhound.png" width="960" height="877"
+            fetchpriority="high" alt="Paperhound, a cheerful long-eared hound in a red neckerchief, proudly fetching an academic paper." />
         </div>
-        <button id="fetch-demo" type="button" hidden>Watch a fetch <span aria-hidden="true">↗</span></button>
-        <noscript><a href="#commands">Explore the commands →</a></noscript>
+        <button id="motion-toggle" class="motion-toggle" type="button" aria-pressed="false" hidden>Pause motion</button>
       </div>
+    </div>
+    <div class="fetch-strip" aria-label="Paperhound command walkthrough">
+      <div class="fetch-example">
+        <span id="demo-status" role="status" aria-live="polite">1 / Search</span>
+        <code id="demo-command">paperhound search "attention" -n 5</code>
+      </div>
+      <button id="fetch-demo" type="button" hidden>Preview workflow <span aria-hidden="true">↗</span></button>
+      <noscript><a href="#commands">View commands →</a></noscript>
     </div>
   </div>
 </section>
 
-<!-- ─── INSTALL ─────────────────────────────────────────────── -->
-<section id="install">
+<section id="install" aria-label="Installation">
   <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-num">01 ——</div>
-      <h2 class="sec-title">Take the <em>hound</em> home.</h2>
-      <div class="sec-kicker">~30 seconds · Python 3.10+</div>
+    <div class="setup-grid">
+      <article aria-labelledby="cli-title">
+        <h2 id="cli-title">Install the CLI</h2>
+        <p>Requires Python 3.10 or newer.</p>
+        <div class="install-command">
+          <code>uv tool install paperhound</code>
+          <button class="copy-btn" type="button" data-copy="uv tool install paperhound" aria-label="Copy uv install command">Copy</button>
+        </div>
+        <div class="install-command">
+          <code>pip install paperhound</code>
+          <button class="copy-btn" type="button" data-copy="pip install paperhound" aria-label="Copy pip install command">Copy</button>
+        </div>
+        <p class="setup-note">Use either command. Optional embedding rerank:
+          <code>pip install 'paperhound[rerank]'</code>.</p>
+      </article>
+      <article id="skill" aria-labelledby="skill-title">
+        <h2 id="skill-title">Add the agent skill</h2>
+        <p>Command reference and research workflows for your coding agent.</p>
+        <div class="install-command">
+          <code>npx skills add alexfdez1010/paperhound</code>
+          <button class="copy-btn" type="button" data-copy="npx skills add alexfdez1010/paperhound" aria-label="Copy agent skill install command">Copy</button>
+        </div>
+        <p class="setup-note">Use <code>--json</code> with search, metadata and citation
+          commands when an agent needs to parse the output.</p>
+      </article>
     </div>
-
-    <div class="install-grid">
-      <div class="term" id="term-cli">
-        <div class="term-bar">
-          <div class="dots"><i></i><i></i><i></i></div>
-          <span class="lbl">~/projects · zsh</span>
-        </div>
-        <div class="term-body"><span class="cm"># recommended — isolated CLI on $PATH</span>
-<span class="prompt">$</span> <span class="cmd">uv tool install paperhound</span>
-<span class="ok">  installed paperhound 0.5.5</span>
-
-<span class="cm"># or via pip</span>
-<span class="prompt">$</span> <span class="cmd">pip install paperhound</span>
-
-<span class="cm"># with embedding rerank</span>
-<span class="prompt">$</span> <span class="cmd">pip install</span> <span class="str">'paperhound[rerank]'</span>
-
-<span class="cm"># first sniff</span>
-<span class="prompt">$</span> <span class="cmd">paperhound search</span> <span class="str">"diffusion transformers"</span> <span class="flag">--limit</span> 5<span class="cur"></span></div>
-        <div class="copy-row">
-          <span>Copy &amp; run</span>
-          <button class="copy-btn" data-copy="uv tool install paperhound">uv ↯</button>
-          <button class="copy-btn" data-copy="pip install paperhound">pip ↯</button>
-        </div>
-      </div>
-
-      <aside class="install-aside">
-        <h3>One CLI. Seven providers. Ready to fetch.</h3>
-        <p>
-          <code>paperhound</code> queries five providers by default, with Semantic Scholar and CORE available via <code>--source</code>. Searches run in parallel under a
-          10-second budget, merges results round-robin, and dedupes by
-          arXiv id, DOI, or title. No provider monopolizes the top-N.
-        </p>
-        <div class="note">
-          Python 3.10+ · Optional: set <b>OPENALEX_MAILTO</b>,
-          <b>CROSSREF_MAILTO</b>, or <b>SEMANTIC_SCHOLAR_API_KEY</b>
-          for the polite pools.
-        </div>
-        <div class="pip-list">
-          <div><span class="k">pypi</span>   pypi.org/project/paperhound</div>
-          <div><span class="k">repo</span>   github.com/alexfdez1010/paperhound</div>
-          <div><span class="k">licen</span>  MIT</div>
-        </div>
-      </aside>
-    </div>
+    <p class="source-note"><strong>Sources:</strong> arXiv, OpenAlex, DBLP, Crossref and
+      Hugging Face Papers by default. Enable Semantic Scholar or CORE with
+      <code>--source</code>; check credentials with <code>paperhound providers</code>.</p>
   </div>
 </section>
 
-<!-- ─── SKILL ──────────────────────────────────────────────── -->
-<section id="skill">
+<section id="commands" aria-labelledby="commands-title">
   <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-num">02 ——</div>
-      <h2 class="sec-title">Teach the <em>hound</em> to your agent.</h2>
-      <div class="sec-kicker">one line · any agent</div>
+    <div class="section-heading">
+      <h2 id="commands-title">Commands</h2>
+      <a class="text-link" href="https://github.com/alexfdez1010/paperhound/blob/main/skills/paperhound/reference/commands.md">All flags and examples ↗</a>
     </div>
-
-    <div class="skill-wrap">
-      <div class="skill-card">
-        <div class="stamp">skills.sh</div>
-        <h4>Skill · agent-ready</h4>
-        <p class="what">A SKILL.md that teaches every flag, schema, and workflow.</p>
-        <div class="cmd-line">
-          <span class="p">$</span>
-          <span>npx skills add alexfdez1010/paperhound</span>
-          <button class="copy-btn" data-copy="npx skills add alexfdez1010/paperhound">copy</button>
-        </div>
-        <ul>
-          <li>auto-installs the CLI on first use</li>
-          <li>progressive-disclosure docs (router + reference/)</li>
-          <li>JSON schema for every command</li>
-          <li>pass <code>-a claude-code</code> / <code>-a opencode</code></li>
-        </ul>
-      </div>
-
-      <div class="skill-text">
-        <h3>Agent-native, <em>not</em> a CLI wrapper.</h3>
-        <p>
-          Search and metadata commands speak JSON via <code>--json</code>. The skill ships
-          a router plus a <code>reference/</code> directory — your agent loads
-          only what it needs, when it needs it.
-        </p>
-        <p>
-          Drops a <code>SKILL.md</code> into your agent's skill directory
-          (<code>~/.claude/skills/paperhound/</code> for Claude Code). On first
-          tool call the skill installs the CLI itself. You do nothing else.
-        </p>
-        <div class="agents">
-          <b>Supported targets:</b> claude-code · opencode · cursor · windsurf · any skills.sh-compatible host
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ─── WHY CLI, NOT MCP ────────────────────────────────────── -->
-<section id="why-cli">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-num">03 ——</div>
-      <h2 class="sec-title">Why a <em>CLI</em>, not an MCP.</h2>
-      <div class="sec-kicker">design notes</div>
-    </div>
-
-    <div class="why-grid">
-      <blockquote class="why-quote">
-        The shell is the original agent runtime.
-        <em>Don't rebuild it in JSON.</em>
-        <span class="cite">— design principle № 1</span>
-      </blockquote>
-
-      <div class="why-list">
-        <div class="why-item">
-          <div class="why-label">i. Composition</div>
-          <h4>Unix is the integration layer.</h4>
-          <p>
-            Papers live locally — in folders, beside notes, on disk. A binary
-            slots into that world natively. Pipe <code>paperhound search --json</code>
-            into <code>jq</code>, <code>fzf</code>, <code>rg</code>, <code>tee</code>,
-            or your editor. No glue code. No bespoke server. The shell has spent
-            fifty years optimizing for exactly this.
-          </p>
-        </div>
-
-        <div class="why-item">
-          <div class="why-label">ii. Token economics</div>
-          <h4>Every MCP call pays a tax.</h4>
-          <p>
-            Each MCP tool invocation costs schema + framing + parsing tokens —
-            paid on every call, every turn. A shell invocation is <em>one</em>
-            tool call regardless of payload size, and an agent can chain a dozen
-            <code>paperhound … | grep … | head</code> operations inside a single
-            Bash turn. The token budget goes to thinking, not framing.
-          </p>
-        </div>
-
-        <div class="why-item">
-          <div class="why-label">iii. Local-first by default</div>
-          <h4>No daemon. No port. No service.</h4>
-          <p>
-            Your filesystem. Your API keys. Your network. The library lives at
-            <code>~/.paperhound/library/</code> — grep it offline, version it,
-            sync it, back it up. Nothing to keep alive. Nothing to restart when
-            it falls over.
-          </p>
-        </div>
-
-        <div class="why-item">
-          <div class="why-label">iv. Right tool, right shape</div>
-          <h4>Stateless lookup wants a CLI.</h4>
-          <p>
-            MCP shines for stateful services that push events back to the agent —
-            long-running sessions, subscriptions, live data. paperhound is
-            stateless lookup and transformation. A process that answers and
-            exits is the correct shape; anything heavier is ceremony.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ─── FEATURES ─────────────────────────────────────────────── -->
-<section>
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-num">04 ——</div>
-      <h2 class="sec-title">A field <em>kit</em> for researchers.</h2>
-      <div class="sec-kicker">seven providers · one query</div>
-    </div>
-
-    <div class="features">
-      <div class="feat">
-        <div class="glyph">¶</div>
-        <div class="n">i. Unified search</div>
-        <h4>Seven backends, one query.</h4>
-        <p>arXiv, OpenAlex, DBLP, Crossref, HF Papers, Semantic Scholar, CORE. Parallel under a 10s budget, round-robin merged, deduped.</p>
-      </div>
-      <div class="feat">
-        <div class="glyph">§</div>
-        <div class="n">ii. Inspect first</div>
-        <h4>Abstract + metadata.</h4>
-        <p>One <code>show</code> command, every identifier kind. Force a provider with <code>-s</code> to dodge poisoned aggregator records.</p>
-      </div>
-      <div class="feat">
-        <div class="glyph">⬇</div>
-        <div class="n">iii. PDF → Markdown</div>
-        <h4>Docling-powered conversion.</h4>
-        <p>Figures, LaTeX equations, HTML tables — all opt-in flags. Output good enough to feed straight to an LLM.</p>
-      </div>
-      <div class="feat">
-        <div class="glyph">⌕</div>
-        <div class="n">iv. Local library</div>
-        <h4>SQLite FTS5 at your fingers.</h4>
-        <p><code>add</code>, <code>list</code>, <code>grep</code> over titles, abstracts and bodies. Offline. Idempotent. Yours.</p>
-      </div>
-      <div class="feat">
-        <div class="glyph">∞</div>
-        <div class="n">v. Citation graph</div>
-        <h4>refs + cited-by, depth-controlled.</h4>
-        <p>Walk the OpenAlex/Semantic Scholar graph. Dedup by arXiv id, DOI, or title. Cap at <code>limit × depth</code>.</p>
-      </div>
-      <div class="feat">
-        <div class="glyph">≋</div>
-        <div class="n">vi. Embedding rerank</div>
-        <h4>Smarter top-N, opt-in.</h4>
-        <p><code>paperhound[rerank]</code> reranks by query/abstract similarity. Silent fallback to merge-order if the extra isn't installed.</p>
-      </div>
-      <div class="feat">
-        <div class="glyph">↗</div>
-        <div class="n">vii. BibTeX in one shot</div>
-        <h4>BibTeX · RIS · CSL-JSON.</h4>
-        <p>Straight from <code>show --format</code>. Cite keys derived deterministically; LaTeX specials escaped automatically.</p>
-      </div>
-      <div class="feat">
-        <div class="glyph">{}</div>
-        <div class="n">viii. JSON everywhere</div>
-        <h4>Pipe-friendly mode.</h4>
-        <p><code>--json</code> for search, metadata, and citations: no Rich, no progress bars. Schema = <code>paperhound.models.Paper</code>.</p>
-      </div>
-      <div class="feat">
-        <div class="glyph">≡</div>
-        <div class="n">ix. Filter the firehose</div>
-        <h4>Year · venue · author · type.</h4>
-        <p><code>--peer-reviewed</code>, <code>--preprints-only</code>, <code>--min-citations</code>. Pushed down to providers, re-applied client-side.</p>
-      </div>
-    </div>
-
-    <div class="providers">
-      <span>arxiv</span>
-      <span>openalex</span>
-      <span>dblp</span>
-      <span>crossref</span>
-      <span>hf papers</span>
-      <span>semantic scholar</span>
-      <span>core</span>
-    </div>
-  </div>
-</section>
-
-<!-- ─── COMMANDS ─────────────────────────────────────────────── -->
-<section id="commands">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-num">05 ——</div>
-      <h2 class="sec-title">The <em>lexicon</em>.</h2>
-      <div class="sec-kicker">paperhound &lt;cmd&gt; --help</div>
-    </div>
-
     <table class="cmd-table">
-      <thead>
-        <tr><th>Command</th><th>What it does</th></tr>
-      </thead>
+      <caption>Run with <code>paperhound &lt;command&gt;</code>. Add <code>--help</code> for options.</caption>
+      <thead><tr><th scope="col">Command</th><th scope="col">Purpose</th></tr></thead>
       <tbody>
-        <tr><td>mascot --animate</td><td>Meet the hound in your terminal. A two-second ASCII fetch, entirely offline. Plain <code>mascot</code> prints a still portrait.</td></tr>
-        <tr><td>search &lt;query&gt;</td><td>Unified search across providers. <code>--limit</code>, <code>--source</code>, <code>--year</code>, <code>--min-citations</code>, <code>--venue</code>, <code>--author</code>, <code>--peer-reviewed</code>, <code>--rerank</code>.</td></tr>
-        <tr><td>show &lt;id&gt;</td><td>Metadata + abstract. <code>--format markdown|bibtex|ris|csljson</code>.</td></tr>
-        <tr><td>download &lt;id&gt;</td><td>Fetch the open-access PDF.</td></tr>
-        <tr><td>convert &lt;pdf&gt;</td><td>PDF → Markdown via docling. <code>--with-figures</code>, <code>--equations latex</code>, <code>--tables html</code>.</td></tr>
-        <tr><td>get &lt;id&gt;</td><td>Resolve, download, convert — one step. <code>--keep-pdf</code> to retain.</td></tr>
-        <tr><td>refs &lt;id&gt;</td><td>Works the paper cites. <code>--depth</code>, <code>--limit</code>, <code>--source</code>.</td></tr>
-        <tr><td>cited-by &lt;id&gt;</td><td>Works that cite the paper.</td></tr>
-        <tr><td>add &lt;id&gt;</td><td>Add to local library. <code>--convert</code> stores Markdown too.</td></tr>
-        <tr><td>list</td><td>List papers in the local library.</td></tr>
-        <tr><td>grep &lt;query&gt;</td><td>Full-text search over the library (FTS5).</td></tr>
-        <tr><td>providers</td><td>List every backend with availability + setup hint. <code>--json</code> for machines.</td></tr>
+        <tr><td>search &lt;query&gt;</td><td>Search and filter by year, author, venue or publication type.</td></tr>
+        <tr><td>show &lt;id&gt;</td><td>Read metadata and abstracts; export BibTeX, RIS or CSL-JSON.</td></tr>
+        <tr><td>get &lt;id&gt;</td><td>Download a paper and convert it to Markdown.</td></tr>
+        <tr><td>download &lt;id&gt;</td><td>Save the open-access PDF.</td></tr>
+        <tr><td>convert &lt;pdf&gt;</td><td>Convert a PDF to Markdown, with optional figures, equations and tables.</td></tr>
+        <tr><td>refs / cited-by &lt;id&gt;</td><td>Explore references and papers that cite a work.</td></tr>
+        <tr><td>add / list / grep / rm</td><td>Save, browse, search and remove papers in your local library.</td></tr>
+        <tr><td>providers</td><td>Check available sources and their configuration.</td></tr>
+        <tr><td>mascot --animate</td><td>Play the two-second ASCII mascot animation.</td></tr>
       </tbody>
     </table>
-  </div>
-</section>
-
-<!-- ─── CITATION ─────────────────────────────────────────────── -->
-<section id="cite">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-num">06 ——</div>
-      <h2 class="sec-title">Cite <em>paperhound</em>.</h2>
-      <div class="sec-kicker">if used in academic work</div>
-    </div>
-
-    <div class="cite-grid">
-      <div class="cite-text">
-        <p>
-          If <b>paperhound</b> helped surface, retrieve, or organize the
-          literature behind your research, a citation is appreciated. The
-          BibTeX entry below tracks the latest released version on PyPI.
-        </p>
-        <p class="cite-meta">
-          <span><b>Author</b> · Alejandro Fernández Camello</span>
-          <span><b>Licence</b> · MIT</span>
-          <span><b>Repository</b> · <a href="https://github.com/alexfdez1010/paperhound">github.com/alexfdez1010/paperhound</a></span>
-        </p>
-      </div>
-
+    <details id="cite" class="citation">
+      <summary>Cite paperhound <span>(BibTeX)</span></summary>
       <div class="term" id="term-cite">
-        <div class="term-bar">
-          <div class="dots"><i></i><i></i><i></i></div>
-          <span class="lbl">paperhound.bib</span>
-        </div>
         <div class="term-body" id="bib-body"><span class="cm">@software</span>{<span class="ok">paperhound</span>,
   <span class="flag">author</span>  = {Fern<span class="str">{\'a}</span>ndez Camello, Alejandro},
   <span class="flag">title</span>   = {paperhound: a fast, agent-ready CLI
              for academic paper retrieval},
   <span class="flag">year</span>    = {2026},
   <span class="flag">url</span>     = {https://github.com/alexfdez1010/paperhound},
-  <span class="flag">version</span> = {0.5.5},
+  <span class="flag">version</span> = {0.5.6},
   <span class="flag">license</span> = {MIT}
 }</div>
         <div class="copy-row">
-          <span>BibTeX</span>
-          <button class="copy-btn" data-copy="@software{paperhound,
+          <button class="copy-btn" type="button" aria-label="Copy BibTeX citation" data-copy="@software{paperhound,
   author  = {Fern{\'a}ndez Camello, Alejandro},
   title   = {paperhound: a fast, agent-ready CLI for academic paper retrieval},
   year    = {2026},
   url     = {https://github.com/alexfdez1010/paperhound},
-  version = {0.5.5},
+  version = {0.5.6},
   license = {MIT}
-}">copy .bib ↯</button>
+}">Copy BibTeX</button>
         </div>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="companion" aria-labelledby="companion-title">
-  <div class="wrap companion-grid">
-    <div>
-      <span class="mini-label">Small paws. Big reading list.</span>
-      <h2 id="companion-title">A little company<br />for the <em>long reads.</em></h2>
-      <p>Paperhound follows the trail from a question to a paper, from a paper to
-        its references, and all the way back to your own library.</p>
-      <a class="text-link" href="#install">Start your first search →</a>
-    </div>
-    <div class="terminal-mascot">
-      <div class="mini-label">Also at home in your terminal</div>
-      <pre aria-label="ASCII Paperhound carrying a paper">           __
-       ___/ o\__
-      /   \_/ __&gt;[===]
-      \ |    /
-       _/\__/\_</pre>
-      <div class="mascot-command"><code>paperhound mascot --animate</code><button class="copy-btn" type="button" data-copy="paperhound mascot --animate" aria-label="Copy mascot animation command">Copy</button></div>
-      <p>Two seconds. One happy hound.</p>
-    </div>
+    </details>
   </div>
 </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <div class="foot-grid">
-      <div class="footer-brand">
-        <a class="brand" href="#main"><img src="assets/favicon.svg" width="48" height="48" alt="" aria-hidden="true" /><span>paperhound</span></a>
-        <p>Sniff out something worth reading.</p>
-        <span class="mini-label">Made for research · Shared under MIT</span>
-      </div>
-      <div>
-        <h5>Links</h5>
-        <ul>
-          <li><a href="https://github.com/alexfdez1010/paperhound">GitHub repository</a></li>
-          <li><a href="https://pypi.org/project/paperhound/">PyPI · paperhound</a></li>
-          <li><a href="https://skills.sh">skills.sh registry</a></li>
-          <li><a href="https://github.com/docling-project/docling">docling (PDF→MD)</a></li>
-        </ul>
-      </div>
-      <div>
-        <h5>Get started</h5>
-        <ul>
-          <li><a href="#install">Install the CLI</a></li>
-          <li><a href="#skill">Install the agent skill</a></li>
-          <li><a href="#commands">Read the lexicon</a></li>
-          <li><a href="https://github.com/alexfdez1010/paperhound/issues">Report an issue</a></li>
-        </ul>
-      </div>
-    </div>
-
+  <div class="wrap footer-row">
+    <span>© 2026 Alejandro Fernández Camello · <a href="https://github.com/alexfdez1010/paperhound/blob/main/LICENSE">MIT</a></span>
+    <nav aria-label="Project links">
+      <a href="https://pypi.org/project/paperhound/">PyPI</a>
+      <a href="https://github.com/alexfdez1010/paperhound/issues">Report an issue</a>
+    </nav>
   </div>
 </footer>
-
-<script src="script.js" defer></script>
+<script src="script.js?v=concise" defer></script>
 </body>
 </html>
