@@ -36,8 +36,8 @@ paperhound mascot --animate   # a two-second sniff-and-fetch animation
 Animation is opt-in and plays only in a capable interactive terminal. Pipes,
 CI, small/dumb terminals, `NO_COLOR`, and `PAPERHOUND_NO_ANIMATION=1` use a
 single static portrait. Research commands and JSON output stay unchanged.
-The [website](https://alexfdez1010.github.io/paperhound/) has installation commands,
-a command overview, and a workflow preview with pause and reduced-motion support.
+The [website](https://alexfdez1010.github.io/paperhound/) has installation commands
+and a command overview.
 [Mascot artwork and design notes](web/assets/README.md).
 
 ## Features

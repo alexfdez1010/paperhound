@@ -22,7 +22,6 @@ body{
 }
 
 /* Shared typography and navigation */
-[hidden]{display:none !important}
 html{scroll-behavior:smooth}
 a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
 a:hover{color:var(--accent)}
@@ -70,29 +69,7 @@ header.mast{padding:20px 0}
 .btn:hover{background:var(--accent);color:var(--paper)}
 .btn:active,button:active:not(:disabled){transform:translateY(1px)}
 .text-link{font:12px var(--mono)}
-.mascot-scene{text-align:center;min-width:0}
-.mascot-stage{max-width:360px;margin:auto;transform-origin:50% 90%}
-.mascot-portrait{display:block;width:100%;height:auto;transform-origin:50% 94%}
-.motion-enabled .mascot-portrait{animation:hound-sniff 4.8s ease-in-out infinite}
-.motion-toggle{
-  border:0;background:none;color:var(--ink-soft);font:10px var(--mono);
-  padding:10px 4px;margin-top:8px;text-decoration:underline;text-underline-offset:3px;
-}
-.motion-toggle:hover:not(:disabled){color:var(--accent)}
-.motion-toggle:disabled{text-decoration:none}
-.fetch-strip{display:flex;justify-content:space-between;gap:24px;align-items:center;margin-top:28px}
-.fetch-example{min-width:0}
-.fetch-example span{display:block;font:11px var(--mono);color:var(--ink-soft);margin-bottom:8px}
-.fetch-example code{font-size:13px;overflow-wrap:anywhere}
-#fetch-demo{
-  border:0;border-radius:3px;background:var(--paper-2);color:var(--ink);
-  padding:12px 16px;font:11px var(--mono);white-space:nowrap;
-  transition:background .2s ease;
-}
-#fetch-demo:hover:not(:disabled){background:var(--ink);color:var(--paper)}
-#fetch-demo:disabled{opacity:.65}
-.is-fetching{animation:hound-fetch 2.4s ease-in-out both}
-.is-fetching .mascot-portrait{animation:none}
+.mascot-portrait{display:block;width:100%;max-width:360px;min-width:0;height:auto;margin:auto}
 
 /* Installation: one location per command */
 #install{padding:48px 0 36px}
@@ -140,20 +117,6 @@ footer{padding:28px 0 36px;color:var(--ink-soft);font:11px/1.7 var(--mono)}
 .footer-row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .footer-row nav{display:flex;gap:24px}
 
-/* Optional motion */
-@keyframes hound-sniff{
-  0%,70%,100%{transform:rotate(0) translateY(0)}
-  76%,88%{transform:rotate(-1deg) translateY(-3px)}
-  82%,94%{transform:rotate(.7deg) translateY(0)}
-}
-@keyframes hound-fetch{
-  0%,100%{transform:translateX(0) rotate(0)}
-  25%{transform:translateX(-12px) rotate(-3deg)}
-  45%{transform:translateX(-12px) translateY(-8px) rotate(-2deg)}
-  70%{transform:translateX(8px) translateY(-5px) rotate(2deg)}
-}
-.motion-paused *{animation:none !important;transition:none !important}
-.motion-paused{scroll-behavior:auto}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none !important;transition:none !important}
@@ -179,9 +142,7 @@ footer{padding:28px 0 36px;color:var(--ink-soft);font:11px/1.7 var(--mono)}
   .lede{margin:18px 0 24px;font-size:18px;max-width:38ch}
   .btn{font-size:11px;padding:13px 16px}
   .text-link{font-size:11px}
-  .mascot-stage{max-width:250px}
-  .fetch-strip{align-items:flex-start;flex-direction:column;gap:18px;margin-top:24px}
-  .fetch-example code{font-size:11px}
+  .mascot-portrait{max-width:250px}
   #install{padding:32px 0}
   .setup-grid{grid-template-columns:1fr;gap:38px}
   .setup-grid h2{font-size:27px}

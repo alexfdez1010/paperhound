@@ -54,14 +54,9 @@ def test_all_deployed_local_links_and_assets_resolve(page):
                 assert url.fragment in ids
 
 
-def test_mascot_controls_are_keyboard_operable(page):
-    controls = {attrs.get("id"): (tag, attrs) for tag, attrs in page.elements}
-    for control in ("motion-toggle", "fetch-demo"):
-        tag, attrs = controls[control]
-        assert tag == "button"
-        assert attrs["type"] == "button"
-    assert controls["motion-toggle"][1]["aria-pressed"] in {"true", "false"}
-    assert controls["demo-status"][1]["role"] == "status"
+def test_landing_page_omits_mascot_motion_and_workflow_controls(page):
+    demo_ids = {"motion-toggle", "fetch-demo", "demo-status", "demo-command"}
+    assert all(attrs.get("id") not in demo_ids for _, attrs in page.elements)
 
 
 def test_mascot_png_is_transparent_and_web_sized():

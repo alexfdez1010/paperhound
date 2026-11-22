@@ -23,29 +23,20 @@ it. `.nojekyll` disables Jekyll so files starting with `_` are served as-is.
 
 ## Stack
 
-- HTML + CSS + JavaScript (clipboard, motion control, and a command walkthrough)
+- HTML + CSS + JavaScript for clipboard controls
 - Fonts: Fraunces (display) + JetBrains Mono (mono), via Google Fonts
 - No build step. No framework. No package manager.
 
-## Mascot and motion
+## Mascot
 
 `assets/paperhound.png` is the shared transparent mascot used here and in the
 repository README. `assets/favicon.svg` is its small-size head mark. See
 [`assets/README.md`](assets/README.md) for the art direction and generation prompt.
 
-The hero has a subtle sniff animation and **Preview workflow** walks through three
-example CLI commands. This is an offline illustration of the workflow, not a live
-search. The **Pause motion** button stops motion throughout the page. System
-`prefers-reduced-motion` takes precedence and is followed even if it changes
-while the page is open. Without JavaScript the mascot, commands, and navigation
-remain visible; interactive controls are hidden.
-
 Run `make check` from the repository root for offline asset/navigation checks and
-CLI tests. When Node.js is available, this also runs six dependency-free tests
-for the JavaScript controls (`node --test tests/unit/test_web_script.cjs`);
-otherwise that optional check is skipped. For visual checks, preview desktop and
-narrow mobile widths; check the fetch/replay and clipboard controls, keyboard
-focus, and reduced-motion mode.
+CLI tests. When Node.js is available, this also runs the clipboard tests
+(`node --test tests/unit/test_web_script.cjs`). For visual checks, preview
+desktop and narrow mobile widths and check clipboard controls and keyboard focus.
 
 ## Content
 
