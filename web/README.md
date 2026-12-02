@@ -23,9 +23,15 @@ it. `.nojekyll` disables Jekyll so files starting with `_` are served as-is.
 
 ## Stack
 
-- HTML + CSS + JavaScript for clipboard controls
+- HTML + CSS + JavaScript for clipboard controls and analytics
 - Fonts: Fraunces (display) + JetBrains Mono (mono), via Google Fonts
 - No build step. No framework. No package manager.
+
+## Analytics
+
+Counterscale records page views on `alexfdez1010.github.io` under that site ID.
+The tracker respects Do Not Track and Global Privacy Control and stays off in
+local previews.
 
 ## Mascot
 
@@ -34,7 +40,7 @@ repository README. `assets/favicon.svg` is its small-size head mark. See
 [`assets/README.md`](assets/README.md) for the art direction and generation prompt.
 
 Run `make check` from the repository root for offline asset/navigation checks and
-CLI tests. When Node.js is available, this also runs the clipboard tests
+CLI tests. When Node.js is available, this also runs the clipboard and analytics tests
 (`node --test tests/unit/test_web_script.cjs`). For visual checks, preview
 desktop and narrow mobile widths and check clipboard controls and keyboard focus.
 

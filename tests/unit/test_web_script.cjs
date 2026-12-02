@@ -1,4 +1,4 @@
-// Dependency-free tests for the clipboard controls.
+// Dependency-free tests for the landing page scripts.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -58,4 +58,46 @@ test('clipboard failure offers manual copy and permits retry', async () => {
   assert.equal(p.copy.classList.contains('copied'), false);
   p.reset();
   assert.equal(p.copy.disabled, false);
+});
+
+function loadAnalytics({ hostname = 'alexfdez1010.github.io', navigator = {}, doNotTrack } = {}) {
+  const web = path.join(__dirname, '../../web');
+  const html = fs.readFileSync(path.join(web, 'index.html'), 'utf8');
+  const head = html.split('</head>')[0];
+  const loaders = [...head.matchAll(/<script src="(analytics\.js)" defer><\/script>/g)];
+  assert.equal(loaders.length, 1);
+
+  const scripts = [];
+  vm.runInNewContext(fs.readFileSync(path.join(web, loaders[0][1]), 'utf8'), {
+    window: { location: { hostname }, doNotTrack },
+    navigator,
+    document: {
+      createElement(tag) {
+        assert.equal(tag, 'script');
+        return { dataset: {} };
+      },
+      head: { appendChild: script => scripts.push(script) },
+    },
+  });
+  return scripts;
+}
+
+test('production loads one Counterscale tracker with the production site ID', () => {
+  assert.deepEqual(loadAnalytics(), [{
+    id: 'counterscale-script',
+    dataset: { siteId: 'alexfdez1010.github.io' },
+    src: 'https://analytics.alejandrofernandezcamello.me/tracker.js',
+  }]);
+});
+
+test('analytics stays off in previews and honors browser privacy preferences', () => {
+  for (const options of [
+    { hostname: 'localhost' },
+    { hostname: 'preview.example' },
+    { navigator: { doNotTrack: '1' } },
+    { doNotTrack: 'yes' },
+    { navigator: { globalPrivacyControl: true } },
+  ]) {
+    assert.deepEqual(loadAnalytics(options), [], JSON.stringify(options));
+  }
 });
